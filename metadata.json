@@ -1,0 +1,6 @@
+{
+  "name": "EventoStock",
+  "description": "Panel interno para el control de inventario, proformas, salidas, recepciones y pagos de alquiler de mobiliario y decoración para eventos.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}
