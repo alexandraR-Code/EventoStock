@@ -133,68 +133,79 @@ export const ProformasView: React.FC<ProformasViewProps> = ({
     {
       key: 'acciones',
       header: 'Acciones',
-      align: 'right',
+      align: 'left',
       render: (row) => {
         const saldo = calculateProformaBalance(row);
+        // Siempre se muestran los 5 iconos en la misma posición para que la
+        // columna se vea uniforme; los que no aplican quedan deshabilitados.
+        // La impresora va primero, fija en el extremo izquierdo.
+        const actions = [
+          {
+            key: 'imprimir',
+            label: 'Imprimir proforma',
+            disabledReason: '',
+            enabled: true,
+            onClick: () => onPrintProforma(row),
+            icon: <Printer className="w-3.5 h-3.5" />,
+            color: 'text-[#4F46E5] hover:bg-[#EEF2FF]',
+          },
+          {
+            key: 'recepcion',
+            label: 'Registrar recepción',
+            disabledReason: row.cumplida
+              ? 'La proforma ya fue cumplida'
+              : 'Aún no se ha registrado la salida',
+            enabled: row.retirado && !row.cumplida,
+            onClick: () => onOpenRecepcion(row),
+            icon: <ClipboardCheck className="w-3.5 h-3.5" />,
+            color: 'text-[#0284C7] hover:bg-[#E0F2FE]',
+          },
+          {
+            key: 'pago',
+            label: 'Registrar pago',
+            disabledReason: 'La proforma no tiene saldo pendiente',
+            enabled: saldo > 0,
+            onClick: () => onOpenPago(row),
+            icon: <CreditCard className="w-3.5 h-3.5" />,
+            color: 'text-[#15803D] hover:bg-[#DCFCE7]',
+          },
+          {
+            key: 'salida',
+            label: 'Registrar salida',
+            disabledReason: row.cumplida
+              ? 'La proforma ya fue cumplida'
+              : 'La salida ya fue registrada',
+            enabled: !row.retirado && !row.cumplida,
+            onClick: () => onOpenSalida(row),
+            icon: <Truck className="w-3.5 h-3.5" />,
+            color: 'text-[#B45309] hover:bg-[#FEF3C7]',
+          },
+          {
+            key: 'editar',
+            label: 'Editar proforma',
+            disabledReason: 'Una proforma cumplida no se puede editar',
+            enabled: !row.cumplida,
+            onClick: () => onEditProforma(row),
+            icon: <Pencil className="w-3.5 h-3.5" />,
+            color: 'text-[#0F172A] hover:bg-[#F1F5F9]',
+          },
+        ];
+
         return (
           <div className="inline-flex items-center gap-1">
-            <button
-              type="button"
-              onClick={() => onPrintProforma(row)}
-              title="Imprimir proforma"
-              aria-label={`Imprimir ${row.numero}`}
-              className="p-1.5 rounded-[6px] text-[#4F46E5] hover:bg-[#EEF2FF] transition-colors"
-            >
-              <Printer className="w-3.5 h-3.5" />
-            </button>
-
-            {!row.cumplida && (
+            {actions.map((a) => (
               <button
+                key={a.key}
                 type="button"
-                onClick={() => onEditProforma(row)}
-                title="Editar proforma"
-                aria-label={`Editar ${row.numero}`}
-                className="p-1.5 rounded-[6px] text-[#0F172A] hover:bg-[#F1F5F9] transition-colors"
+                onClick={a.onClick}
+                disabled={!a.enabled}
+                title={a.enabled ? a.label : `${a.label}: ${a.disabledReason}`}
+                aria-label={`${a.label} ${row.numero}`}
+                className={`inline-flex items-center justify-center w-7 h-7 rounded-[6px] transition-colors disabled:opacity-30 disabled:cursor-not-allowed disabled:hover:bg-transparent ${a.color}`}
               >
-                <Pencil className="w-3.5 h-3.5" />
+                {a.icon}
               </button>
-            )}
-
-            {!row.retirado && !row.cumplida && (
-              <button
-                type="button"
-                onClick={() => onOpenSalida(row)}
-                title="Registrar salida"
-                aria-label={`Registrar salida ${row.numero}`}
-                className="p-1.5 rounded-[6px] text-[#B45309] hover:bg-[#FEF3C7] transition-colors"
-              >
-                <Truck className="w-3.5 h-3.5" />
-              </button>
-            )}
-
-            {saldo > 0 && (
-              <button
-                type="button"
-                onClick={() => onOpenPago(row)}
-                title="Registrar pago"
-                aria-label={`Registrar pago ${row.numero}`}
-                className="p-1.5 rounded-[6px] text-[#15803D] hover:bg-[#DCFCE7] transition-colors"
-              >
-                <CreditCard className="w-3.5 h-3.5" />
-              </button>
-            )}
-
-            {row.retirado && !row.cumplida && (
-              <button
-                type="button"
-                onClick={() => onOpenRecepcion(row)}
-                title="Registrar recepción"
-                aria-label={`Registrar recepción ${row.numero}`}
-                className="p-1.5 rounded-[6px] text-[#0284C7] hover:bg-[#E0F2FE] transition-colors"
-              >
-                <ClipboardCheck className="w-3.5 h-3.5" />
-              </button>
-            )}
+            ))}
           </div>
         );
       },
