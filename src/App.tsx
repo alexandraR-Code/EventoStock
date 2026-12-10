@@ -527,6 +527,7 @@ export default function App() {
             <SalidasView
               proformas={proformas}
               onOpenSalida={(p) => setSalidaProforma(p)}
+              onOpenProforma={(p) => setPrintingProforma(p)}
             />
           )}
 
@@ -543,6 +544,7 @@ export default function App() {
             <PagosView
               proformas={proformas}
               onOpenPago={(p) => setPagoProforma(p)}
+              onOpenProforma={(p) => setPrintingProforma(p)}
             />
           )}
 

@@ -14,11 +14,13 @@ import { ProformaStatusBadge } from '../ui/StatusBadge';
 interface PagosViewProps {
   proformas: Proforma[];
   onOpenPago: (proforma: Proforma) => void;
+  onOpenProforma: (proforma: Proforma) => void;
 }
 
 export const PagosView: React.FC<PagosViewProps> = ({
   proformas,
   onOpenPago,
+  onOpenProforma,
 }) => {
   const [search, setSearch] = useState('');
   const [filterMode, setFilterMode] = useState<'todos' | 'pendientes' | 'pagados'>('todos');
@@ -220,6 +222,8 @@ export const PagosView: React.FC<PagosViewProps> = ({
         columns={columns}
         data={filtered}
         keyExtractor={(row) => row.id}
+        onRowClick={onOpenProforma}
+        rowLabel={(row) => `Ver proforma ${row.numero}`}
         emptyTitle="Sin registros de pago"
         emptyDescription="No hay proformas que coincidan con el filtro seleccionado."
       />

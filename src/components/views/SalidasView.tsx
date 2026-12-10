@@ -12,11 +12,13 @@ import { ProformaStatusBadge } from '../ui/StatusBadge';
 interface SalidasViewProps {
   proformas: Proforma[];
   onOpenSalida: (proforma: Proforma) => void;
+  onOpenProforma: (proforma: Proforma) => void;
 }
 
 export const SalidasView: React.FC<SalidasViewProps> = ({
   proformas,
   onOpenSalida,
+  onOpenProforma,
 }) => {
   const [search, setSearch] = useState('');
   const [tab, setTab] = useState<'pendientes' | 'despachadas'>('pendientes');
@@ -159,6 +161,8 @@ export const SalidasView: React.FC<SalidasViewProps> = ({
         columns={columns}
         data={filtered}
         keyExtractor={(row) => row.id}
+        onRowClick={onOpenProforma}
+        rowLabel={(row) => `Ver proforma ${row.numero}`}
         emptyTitle="Sin salidas en esta vista"
         emptyDescription="Las proformas pendientes o despachadas aparecerán aquí."
       />

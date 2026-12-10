@@ -332,6 +332,8 @@ export const RecepcionesView: React.FC<RecepcionesViewProps> = ({
           columns={columns}
           data={filteredReceptions}
           keyExtractor={(row) => row.id}
+          onRowClick={setDetailReception}
+          rowLabel={(row) => `Ver recepción de ${row.proformaNumero}`}
           emptyTitle="Sin recepciones registradas"
           emptyDescription="Cuando completes la recepción de una proforma retirada aparecerá aquí."
         />

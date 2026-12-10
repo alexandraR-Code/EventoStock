@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { ChevronLeft, ChevronRight, ChevronsLeft, ChevronsRight } from 'lucide-react';
+import { getClickableRowProps } from '../../utils/rowClick';
 
 export interface TableColumn<T> {
   key: string;
@@ -20,6 +21,10 @@ interface DataTableProps<T> {
   pageSize?: number;
   /** Opciones del selector de filas por página. */
   pageSizeOptions?: number[];
+  /** Si se indica, un clic en cualquier parte de la fila (salvo botones) abre su detalle. */
+  onRowClick?: (row: T) => void;
+  /** Texto accesible de la fila clicable, p. ej. "Ver proforma PRF-001". */
+  rowLabel?: (row: T) => string;
 }
 
 const DEFAULT_PAGE_SIZE = 10;
@@ -52,6 +57,8 @@ export function DataTable<T>({
   emptyAction,
   pageSize: initialPageSize = DEFAULT_PAGE_SIZE,
   pageSizeOptions = DEFAULT_PAGE_SIZE_OPTIONS,
+  onRowClick,
+  rowLabel,
 }: DataTableProps<T>) {
   const [page, setPage] = useState(1);
   const [pageSize, setPageSize] = useState(initialPageSize);
@@ -122,13 +129,25 @@ export function DataTable<T>({
             {pageData.map((row) => (
               <tr
                 key={keyExtractor(row)}
-                className="group transition-colors hover:bg-[#C7D2FE]"
+                className={`group transition-colors hover:bg-[#C7D2FE] ${
+                  onRowClick
+                    ? 'cursor-pointer focus-visible:outline-none focus-visible:bg-[#C7D2FE]'
+                    : ''
+                }`}
+                {...(onRowClick
+                  ? getClickableRowProps(
+                      () => onRowClick(row),
+                      rowLabel ? rowLabel(row) : 'Ver detalle'
+                    )
+                  : {})}
               >
                 {columns.map((col, colIdx) => (
                   <td
                     key={col.key}
                     className={`px-3.5 py-2.5 text-[13px] text-[#0F172A] align-middle transition-shadow ${
-                      colIdx === 0 ? 'group-hover:shadow-[inset_4px_0_0_#4F46E5]' : ''
+                      colIdx === 0
+                        ? 'group-hover:shadow-[inset_4px_0_0_#4F46E5] group-focus-visible:shadow-[inset_4px_0_0_#4F46E5]'
+                        : ''
                     } ${
                       col.align === 'right'
                         ? 'text-right tabular-nums'

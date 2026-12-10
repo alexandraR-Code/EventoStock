@@ -244,6 +244,8 @@ export const ProformasView: React.FC<ProformasViewProps> = ({
         columns={columns}
         data={filtered}
         keyExtractor={(row) => row.id}
+        onRowClick={onPrintProforma}
+        rowLabel={(row) => `Ver proforma ${row.numero}`}
         emptyTitle="Sin proformas coincidentes"
         emptyDescription="Cambia el filtro de estado o crea una nueva proforma."
       />

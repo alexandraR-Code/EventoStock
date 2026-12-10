@@ -16,6 +16,7 @@ import {
   getAvailableStock,
   getProformaUnifiedStatus,
 } from '../../utils/formatters';
+import { getClickableRowProps } from '../../utils/rowClick';
 import { KpiCard } from '../ui/KpiCard';
 import { InteractiveCharts } from '../charts/InteractiveCharts';
 import { ProformaStatusBadge } from '../ui/StatusBadge';
@@ -143,7 +144,11 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
             </thead>
             <tbody className="divide-y divide-[#E2E8F0]">
               {activeProformasList.map((p) => (
-                <tr key={p.id} className="transition-colors hover:bg-[#C7D2FE]">
+                <tr
+                  key={p.id}
+                  className="cursor-pointer transition-colors hover:bg-[#C7D2FE] focus-visible:outline-none focus-visible:bg-[#C7D2FE]"
+                  {...getClickableRowProps(() => onOpenPrint(p), `Ver proforma ${p.numero}`)}
+                >
                   <td className="px-4 py-2.5 font-semibold text-[#4F46E5] tabular-nums">
                     <button
                       type="button"

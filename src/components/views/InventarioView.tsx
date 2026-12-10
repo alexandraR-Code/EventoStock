@@ -33,6 +33,10 @@ export const InventarioView: React.FC<InventarioViewProps> = ({
   const [formOpen, setFormOpen] = useState(false);
   const [editingItem, setEditingItem] = useState<InventoryItem | null>(null);
   const [deletingItem, setDeletingItem] = useState<InventoryItem | null>(null);
+  const [detailItemId, setDetailItemId] = useState<string | null>(null);
+  const detailItem = detailItemId
+    ? inventory.find((i) => i.id === detailItemId) ?? null
+    : null;
 
   // Form states
   const [codigo, setCodigo] = useState('');
@@ -252,9 +256,87 @@ export const InventarioView: React.FC<InventarioViewProps> = ({
         columns={columns}
         data={filtered}
         keyExtractor={(row) => row.id}
+        onRowClick={(row) => setDetailItemId(row.id)}
+        rowLabel={(row) => `Ver detalle de ${row.nombre}`}
         emptyTitle="No se encontraron artículos"
         emptyDescription="Prueba con otro término de búsqueda o agrega un artículo nuevo al catálogo."
       />
+
+      {/* Modal de detalle del artículo */}
+      <Modal
+        isOpen={Boolean(detailItem)}
+        onClose={() => setDetailItemId(null)}
+        title={detailItem ? `Artículo · ${detailItem.codigo}` : 'Detalle del artículo'}
+        subtitle={detailItem ? detailItem.nombre : ''}
+        size="md"
+      >
+        {detailItem && (
+          <div className="space-y-4">
+            <dl className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+              <div>
+                <dt className="text-[#64748B]">Código</dt>
+                <dd className="font-mono font-semibold text-[#1E1B4B]">{detailItem.codigo}</dd>
+              </div>
+              <div>
+                <dt className="text-[#64748B]">Nombre</dt>
+                <dd className="font-medium text-[#0F172A]">{detailItem.nombre}</dd>
+              </div>
+              <div>
+                <dt className="text-[#64748B]">Categoría</dt>
+                <dd className="text-[#0F172A]">{detailItem.categoria}</dd>
+              </div>
+              <div>
+                <dt className="text-[#64748B]">Tarifa unitaria</dt>
+                <dd className="font-medium text-[#0F172A] tabular-nums">
+                  {formatCurrency(detailItem.costo)}
+                </dd>
+              </div>
+              <div className="sm:col-span-2">
+                <dt className="text-[#64748B]">Ubicación</dt>
+                <dd className="text-[#0F172A]">{detailItem.ubicacion}</dd>
+              </div>
+            </dl>
+
+            <div className="grid grid-cols-3 gap-2.5">
+              {[
+                { label: 'Total', type: 'total' as const, value: detailItem.stockTotal },
+                { label: 'Comprometido', type: 'comprometido' as const, value: detailItem.stockComprometido },
+                { label: 'Disponible', type: 'disponible' as const, value: getAvailableStock(detailItem) },
+              ].map((s) => (
+                <div
+                  key={s.type}
+                  className="border border-[#C7D2FE] rounded-[6px] p-3 bg-[#F8FAFC] text-center"
+                >
+                  <p className="text-[11px] text-[#64748B] mb-1">{s.label}</p>
+                  <StockTag type={s.type} value={s.value} />
+                </div>
+              ))}
+            </div>
+
+            <div className="flex items-center justify-end gap-2 pt-2 border-t border-[#E2E8F0]">
+              <button
+                type="button"
+                onClick={() => setDetailItemId(null)}
+                className="px-3.5 py-2 rounded-[6px] border border-[#C7D2FE] text-xs font-medium text-[#0F172A] hover:bg-[#F8FAFC]"
+              >
+                Cerrar
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  const item = detailItem;
+                  setDetailItemId(null);
+                  openEditModal(item);
+                }}
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-[6px] bg-[#4F46E5] hover:bg-[#4338CA] text-white text-xs font-semibold"
+              >
+                <Pencil className="w-3.5 h-3.5" />
+                <span>Editar</span>
+              </button>
+            </div>
+          </div>
+        )}
+      </Modal>
 
       {/* Modal Crear / Editar */}
       <Modal

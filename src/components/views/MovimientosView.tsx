@@ -3,6 +3,7 @@ import { ArrowDownLeft, ArrowUpRight, Search } from 'lucide-react';
 import { MovementRecord, MovementType } from '../../types';
 import { formatDateTimeWithSeconds } from '../../utils/formatters';
 import { DataTable, TableColumn } from '../ui/DataTable';
+import { Modal } from '../ui/Modal';
 
 interface MovimientosViewProps {
   movements: MovementRecord[];
@@ -13,6 +14,7 @@ export const MovimientosView: React.FC<MovimientosViewProps> = ({
 }) => {
   const [search, setSearch] = useState('');
   const [typeFilter, setTypeFilter] = useState<'todos' | MovementType>('todos');
+  const [detailMovement, setDetailMovement] = useState<MovementRecord | null>(null);
 
   const orderedAndFiltered = useMemo(() => {
     const q = search.trim().toLowerCase();
@@ -162,9 +164,83 @@ export const MovimientosView: React.FC<MovimientosViewProps> = ({
         columns={columns}
         data={orderedAndFiltered}
         keyExtractor={(row) => row.id}
+        onRowClick={setDetailMovement}
+        rowLabel={(row) => `Ver movimiento de ${row.itemNombre}`}
         emptyTitle="Sin movimientos registrados"
         emptyDescription="Cada despacho, recepción o ajuste de inventario quedará auditado aquí con hora exacta."
       />
+
+      {/* Modal de detalle del movimiento */}
+      <Modal
+        isOpen={Boolean(detailMovement)}
+        onClose={() => setDetailMovement(null)}
+        title={
+          detailMovement
+            ? `Movimiento de ${detailMovement.tipo === 'entrada' ? 'entrada' : 'salida'}`
+            : 'Detalle del movimiento'
+        }
+        subtitle={detailMovement ? formatDateTimeWithSeconds(detailMovement.fechaHora) : ''}
+        size="md"
+      >
+        {detailMovement && (
+          <div className="space-y-4">
+            <dl className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+              <div>
+                <dt className="text-[#64748B]">Fecha y hora</dt>
+                <dd className="font-mono text-[#0F172A] tabular-nums">
+                  {formatDateTimeWithSeconds(detailMovement.fechaHora)}
+                </dd>
+              </div>
+              <div>
+                <dt className="text-[#64748B]">Tipo</dt>
+                <dd
+                  className={`font-semibold ${
+                    detailMovement.tipo === 'entrada' ? 'text-[#15803D]' : 'text-[#B45309]'
+                  }`}
+                >
+                  {detailMovement.tipo === 'entrada' ? 'Entrada' : 'Salida'}
+                </dd>
+              </div>
+              <div>
+                <dt className="text-[#64748B]">Ítem</dt>
+                <dd className="font-medium text-[#0F172A]">{detailMovement.itemNombre}</dd>
+              </div>
+              <div>
+                <dt className="text-[#64748B]">Código</dt>
+                <dd className="font-mono text-[#1E1B4B]">{detailMovement.itemCodigo}</dd>
+              </div>
+              <div>
+                <dt className="text-[#64748B]">Cantidad</dt>
+                <dd className="font-semibold text-[#0F172A] tabular-nums">
+                  {detailMovement.cantidad}
+                </dd>
+              </div>
+              <div>
+                <dt className="text-[#64748B]">Usuario</dt>
+                <dd className="text-[#0F172A]">{detailMovement.usuario}</dd>
+              </div>
+              <div className="sm:col-span-2">
+                <dt className="text-[#64748B]">Motivo</dt>
+                <dd className="font-medium text-[#1E1B4B]">{detailMovement.motivo}</dd>
+              </div>
+              <div className="sm:col-span-2">
+                <dt className="text-[#64748B]">Nota</dt>
+                <dd className="text-[#0F172A]">{detailMovement.nota || '—'}</dd>
+              </div>
+            </dl>
+
+            <div className="flex justify-end pt-2 border-t border-[#E2E8F0]">
+              <button
+                type="button"
+                onClick={() => setDetailMovement(null)}
+                className="px-3.5 py-2 rounded-[6px] border border-[#C7D2FE] text-xs font-medium text-[#0F172A] hover:bg-[#F8FAFC]"
+              >
+                Cerrar
+              </button>
+            </div>
+          </div>
+        )}
+      </Modal>
     </div>
   );
 };
