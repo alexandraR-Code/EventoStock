@@ -47,7 +47,7 @@ export const LoginView: React.FC<LoginViewProps> = ({ users, onLogin }) => {
   return (
     <div className="min-h-screen bg-[#EDF0F7] flex flex-col justify-center items-center p-4">
       <div className="w-full max-w-md bg-white border border-[#C7D2FE] rounded-lg shadow-sm overflow-hidden">
-        <div className="bg-[#1E1B4B] px-6 py-6 text-white">
+        <div className="bg-[#1E1B4B] px-6 py-6 text-white flex flex-col items-center text-center">
           <Logo variant="light" size="lg" />
           <p className="mt-2 text-xs text-indigo-200">
             Control interno de inventario, proformas y entregas para eventos.
