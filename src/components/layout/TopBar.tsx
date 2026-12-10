@@ -39,7 +39,7 @@ export const TopBar: React.FC<TopBarProps> = ({
           type="button"
           onClick={onToggleMobile}
           aria-label={mobileOpen ? 'Cerrar menú' : 'Abrir menú'}
-          className="lg:hidden p-2 rounded-[6px] border border-[#E2E8F0] text-[#1E1B4B] hover:bg-[#F8FAFC]"
+          className="lg:hidden p-2 rounded-[6px] border border-[#C7D2FE] text-[#1E1B4B] hover:bg-[#F8FAFC]"
         >
           {mobileOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
         </button>
@@ -75,7 +75,7 @@ export const TopBar: React.FC<TopBarProps> = ({
         <button
           type="button"
           onClick={onLogout}
-          className="inline-flex items-center gap-1.5 px-3 py-2 rounded-[6px] border border-[#E2E8F0] text-xs font-medium text-[#0F172A] hover:bg-[#F8FAFC] transition-colors whitespace-nowrap shrink-0"
+          className="inline-flex items-center gap-1.5 px-3 py-2 rounded-[6px] border border-[#C7D2FE] text-xs font-medium text-[#0F172A] hover:bg-[#F8FAFC] transition-colors whitespace-nowrap shrink-0"
         >
           <LogOut className="w-3.5 h-3.5 text-[#64748B]" />
           <span className="hidden sm:inline">Salir</span>

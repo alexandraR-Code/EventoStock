@@ -248,7 +248,7 @@ export const RecepcionesView: React.FC<RecepcionesViewProps> = ({
 
       {/* Pendientes por recibir */}
       {pendingReturns.length > 0 && (
-        <div className="bg-white border border-[#E2E8F0] rounded-lg p-4 no-print">
+        <div className="card-lift bg-white border border-[#E2E8F0] rounded-lg p-4 no-print">
           <h2 className="text-sm font-semibold text-[#1E1B4B] mb-2.5">
             Equipos pendientes de recepción ({pendingReturns.length})
           </h2>
@@ -256,7 +256,7 @@ export const RecepcionesView: React.FC<RecepcionesViewProps> = ({
             {pendingReturns.map((p) => (
               <div
                 key={p.id}
-                className="border border-[#E2E8F0] rounded-[6px] p-3 bg-[#F8FAFC] flex items-center justify-between gap-2"
+                className="card-lift border border-[#C7D2FE] rounded-[6px] p-3 bg-[#F8FAFC] hover:bg-white flex items-center justify-between gap-2"
               >
                 <div className="min-w-0">
                   <p className="text-xs font-bold text-[#1E1B4B] tabular-nums">
@@ -281,7 +281,7 @@ export const RecepcionesView: React.FC<RecepcionesViewProps> = ({
       )}
 
       {/* Filtros de historial */}
-      <div className="bg-white border border-[#E2E8F0] rounded-lg p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 no-print">
+      <div className="card-lift bg-white border border-[#E2E8F0] rounded-lg p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 no-print">
         <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 flex-1">
           <div className="relative flex-1 max-w-xs">
             <Search className="w-4 h-4 text-[#64748B] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
@@ -311,7 +311,7 @@ export const RecepcionesView: React.FC<RecepcionesViewProps> = ({
           <button
             type="button"
             onClick={handleExportAllCSV}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[6px] border border-[#E2E8F0] hover:bg-[#F8FAFC] text-xs font-medium text-[#0F172A]"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[6px] border border-[#C7D2FE] hover:bg-[#F8FAFC] text-xs font-medium text-[#0F172A]"
           >
             <Download className="w-3.5 h-3.5 text-[#4F46E5]" />
             <span>CSV</span>
@@ -319,7 +319,7 @@ export const RecepcionesView: React.FC<RecepcionesViewProps> = ({
           <button
             type="button"
             onClick={handleExportAllJSON}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[6px] border border-[#E2E8F0] hover:bg-[#F8FAFC] text-xs font-medium text-[#0F172A]"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[6px] border border-[#C7D2FE] hover:bg-[#F8FAFC] text-xs font-medium text-[#0F172A]"
           >
             <Download className="w-3.5 h-3.5 text-[#4F46E5]" />
             <span>JSON</span>
@@ -364,7 +364,7 @@ export const RecepcionesView: React.FC<RecepcionesViewProps> = ({
                 <button
                   type="button"
                   onClick={() => handleExportOneCSV(detailReception)}
-                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-[6px] border border-[#E2E8F0] bg-white text-xs font-medium hover:bg-[#F8FAFC]"
+                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-[6px] border border-[#C7D2FE] bg-white text-xs font-medium hover:bg-[#F8FAFC]"
                 >
                   <Download className="w-3.5 h-3.5 text-[#4F46E5]" />
                   <span>CSV</span>

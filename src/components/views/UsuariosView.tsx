@@ -168,7 +168,7 @@ export const UsuariosView: React.FC<UsuariosViewProps> = ({
 
   return (
     <div className="space-y-4">
-      <div className="bg-white border border-[#E2E8F0] rounded-lg p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div className="card-lift bg-white border border-[#E2E8F0] rounded-lg p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
           <h2 className="text-sm font-semibold text-[#1E1B4B]">
             Control de acceso y roles del equipo
@@ -296,7 +296,7 @@ export const UsuariosView: React.FC<UsuariosViewProps> = ({
             <button
               type="button"
               onClick={() => setModalOpen(false)}
-              className="px-3.5 py-2 rounded-[6px] border border-[#E2E8F0] text-xs font-medium text-[#0F172A] hover:bg-[#F8FAFC]"
+              className="px-3.5 py-2 rounded-[6px] border border-[#C7D2FE] text-xs font-medium text-[#0F172A] hover:bg-[#F8FAFC]"
             >
               Cancelar
             </button>

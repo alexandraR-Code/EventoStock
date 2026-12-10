@@ -45,8 +45,8 @@ export const LoginView: React.FC<LoginViewProps> = ({ users, onLogin }) => {
   };
 
   return (
-    <div className="min-h-screen bg-[#F8FAFC] flex flex-col justify-center items-center p-4">
-      <div className="w-full max-w-md bg-white border border-[#E2E8F0] rounded-lg shadow-sm overflow-hidden">
+    <div className="min-h-screen bg-[#EDF0F7] flex flex-col justify-center items-center p-4">
+      <div className="w-full max-w-md bg-white border border-[#C7D2FE] rounded-lg shadow-sm overflow-hidden">
         <div className="bg-[#1E1B4B] px-6 py-6 text-white">
           <Logo variant="light" size="lg" />
           <p className="mt-2 text-xs text-indigo-200">
@@ -119,7 +119,7 @@ export const LoginView: React.FC<LoginViewProps> = ({ users, onLogin }) => {
               <button
                 type="button"
                 onClick={() => quickLogin('admin')}
-                className="px-3 py-2 rounded-[6px] border border-[#E2E8F0] hover:border-[#4F46E5] hover:bg-[#EEF2FF]/50 text-left transition-colors"
+                className="px-3 py-2 rounded-[6px] border border-[#C7D2FE] hover:border-[#4F46E5] hover:bg-[#EEF2FF]/50 text-left transition-colors"
               >
                 <span className="block text-xs font-semibold text-[#1E1B4B]">
                   Administrador
@@ -131,7 +131,7 @@ export const LoginView: React.FC<LoginViewProps> = ({ users, onLogin }) => {
               <button
                 type="button"
                 onClick={() => quickLogin('operador')}
-                className="px-3 py-2 rounded-[6px] border border-[#E2E8F0] hover:border-[#4F46E5] hover:bg-[#EEF2FF]/50 text-left transition-colors"
+                className="px-3 py-2 rounded-[6px] border border-[#C7D2FE] hover:border-[#4F46E5] hover:bg-[#EEF2FF]/50 text-left transition-colors"
               >
                 <span className="block text-xs font-semibold text-[#1E1B4B]">
                   Operador

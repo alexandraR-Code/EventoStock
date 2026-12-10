@@ -238,7 +238,7 @@ export const ReportesView: React.FC<ReportesViewProps> = ({
   return (
     <div className="space-y-4">
       {/* Filtro de rango de fechas */}
-      <div className="bg-white border border-[#E2E8F0] rounded-lg p-4 flex flex-col md:flex-row md:items-end justify-between gap-4">
+      <div className="card-lift bg-white border border-[#E2E8F0] rounded-lg p-4 flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 max-w-md flex-1">
           <div>
             <label className="block text-xs font-medium text-[#0F172A] mb-1">
@@ -286,7 +286,7 @@ export const ReportesView: React.FC<ReportesViewProps> = ({
         {reportCards.map((card) => (
           <div
             key={card.title}
-            className="bg-white border border-[#E2E8F0] rounded-lg p-4 flex flex-col justify-between gap-4"
+            className="card-lift bg-white border border-[#E2E8F0] rounded-lg p-4 flex flex-col justify-between gap-4"
           >
             <div className="flex items-start gap-3">
               <div className="w-9 h-9 rounded-md bg-[#EEF2FF] flex items-center justify-center shrink-0">
@@ -314,7 +314,7 @@ export const ReportesView: React.FC<ReportesViewProps> = ({
               <button
                 type="button"
                 onClick={card.onJson}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[6px] border border-[#E2E8F0] hover:bg-[#F8FAFC] text-[#0F172A] text-xs font-medium transition-colors"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[6px] border border-[#C7D2FE] hover:bg-[#F8FAFC] text-[#0F172A] text-xs font-medium transition-colors"
               >
                 <Download className="w-3.5 h-3.5 text-[#4F46E5]" />
                 <span>Exportar JSON</span>

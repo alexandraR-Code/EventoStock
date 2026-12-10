@@ -23,7 +23,7 @@ export const KpiCard: React.FC<KpiCardProps> = ({
   };
 
   return (
-    <div className="bg-white border border-[#E2E8F0] rounded-lg p-4 flex items-start justify-between gap-3">
+    <div className="card-lift bg-white border border-[#E2E8F0] rounded-lg p-4 flex items-start justify-between gap-3">
       <div className="min-w-0">
         <p className="text-xs font-medium text-[#64748B] truncate">{title}</p>
         <p className="mt-1.5 text-2xl font-bold text-[#0F172A] tabular-nums tracking-tight">

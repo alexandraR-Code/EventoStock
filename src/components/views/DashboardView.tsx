@@ -109,7 +109,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
       />
 
       {/* Resumen operativo de proformas activas */}
-      <div className="bg-white border border-[#E2E8F0] rounded-lg overflow-hidden">
+      <div className="card-surface bg-white border border-[#E2E8F0] rounded-lg overflow-hidden">
         <div className="px-4 py-3 border-b border-[#E2E8F0] flex items-center justify-between gap-2">
           <div>
             <h2 className="text-sm font-semibold text-[#1E1B4B]">

@@ -72,7 +72,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
                 key={item.id}
                 type="button"
                 onClick={() => handleSelect(item.id)}
-                className={`w-full flex items-center gap-2.5 px-3 py-2 rounded-[6px] text-sm font-medium transition-colors whitespace-nowrap ${
+                className={`w-full flex items-center gap-2.5 px-3 py-2 rounded-[6px] border-0 text-sm font-medium transition-colors whitespace-nowrap ${
                   isActive
                     ? 'bg-[#F59E0B] text-[#0F172A] font-semibold'
                     : 'text-indigo-100 hover:bg-white/10 hover:text-white'
@@ -101,7 +101,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
                   key={item.id}
                   type="button"
                   onClick={() => handleSelect(item.id)}
-                  className={`flex items-center gap-2 px-3 py-2.5 rounded-[6px] text-xs font-medium transition-colors whitespace-nowrap ${
+                  className={`flex items-center gap-2 px-3 py-2.5 rounded-[6px] border-0 text-xs font-medium transition-colors whitespace-nowrap ${
                     isActive
                       ? 'bg-[#F59E0B] text-[#0F172A] font-semibold'
                       : 'text-indigo-100 hover:bg-white/10 hover:text-white'

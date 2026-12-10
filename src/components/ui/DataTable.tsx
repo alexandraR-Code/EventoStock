@@ -79,7 +79,7 @@ export function DataTable<T>({
 
   if (totalRows === 0) {
     return (
-      <div className="bg-white border border-[#E2E8F0] rounded-lg px-6 py-10 text-center">
+      <div className="card-lift bg-white border border-[#E2E8F0] rounded-lg px-6 py-10 text-center">
         <p className="text-sm font-semibold text-[#0F172A]">{emptyTitle}</p>
         <p className="text-xs text-[#64748B] mt-1 max-w-md mx-auto">
           {emptyDescription}
@@ -94,10 +94,10 @@ export function DataTable<T>({
   const goTo = (p: number) => setPage(Math.min(Math.max(1, p), totalPages));
 
   const navButton =
-    'inline-flex items-center justify-center h-7 min-w-7 px-1.5 rounded-md border border-[#E2E8F0] bg-white text-[#334155] text-xs transition-colors hover:bg-[#F1F5F9] disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-white';
+    'inline-flex items-center justify-center h-7 min-w-7 px-1.5 rounded-md border border-[#C7D2FE] bg-white text-[#334155] text-xs transition-colors hover:bg-[#F1F5F9] disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-white';
 
   return (
-    <div className="bg-white border border-[#E2E8F0] rounded-lg overflow-hidden">
+    <div className="card-surface bg-white border border-[#E2E8F0] rounded-lg overflow-hidden">
       <div className="overflow-x-auto">
         <table className="w-full border-collapse text-left text-sm">
           <thead>

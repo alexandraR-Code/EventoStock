@@ -110,7 +110,7 @@ export const InteractiveCharts: React.FC<InteractiveChartsProps> = ({
   return (
     <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
       {/* Gráfica 1: Barras - Top de ítems más alquilados */}
-      <div className="bg-white border border-[#E2E8F0] rounded-lg p-4 flex flex-col">
+      <div className="card-lift bg-white border border-[#E2E8F0] rounded-lg p-4 flex flex-col">
         <div className="flex items-center justify-between gap-2 mb-3">
           <div>
             <h3 className="text-sm font-semibold text-[#1E1B4B]">
@@ -164,7 +164,7 @@ export const InteractiveCharts: React.FC<InteractiveChartsProps> = ({
       </div>
 
       {/* Gráfica 2: Dona - Ocupado contra disponible */}
-      <div className="bg-white border border-[#E2E8F0] rounded-lg p-4 flex flex-col">
+      <div className="card-lift bg-white border border-[#E2E8F0] rounded-lg p-4 flex flex-col">
         <div className="mb-3">
           <h3 className="text-sm font-semibold text-[#1E1B4B]">
             Ocupado contra disponible
@@ -273,7 +273,7 @@ export const InteractiveCharts: React.FC<InteractiveChartsProps> = ({
       </div>
 
       {/* Gráfica 3: Línea - Tendencia de movimientos por mes */}
-      <div className="bg-white border border-[#E2E8F0] rounded-lg p-4 flex flex-col">
+      <div className="card-lift bg-white border border-[#E2E8F0] rounded-lg p-4 flex flex-col">
         <div className="flex items-start justify-between gap-2 mb-2">
           <div>
             <h3 className="text-sm font-semibold text-[#1E1B4B]">

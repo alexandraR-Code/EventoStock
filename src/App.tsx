@@ -463,7 +463,7 @@ export default function App() {
   }
 
   return (
-    <div className="min-h-screen flex flex-col lg:flex-row bg-[#F8FAFC] text-[#0F172A]">
+    <div className="min-h-screen flex flex-col lg:flex-row bg-[#EDF0F7] text-[#0F172A]">
       <Sidebar
         activeSection={activeSection}
         onNavigate={setActiveSection}

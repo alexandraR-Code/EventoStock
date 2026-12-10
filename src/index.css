@@ -8,14 +8,77 @@
   html,
   body {
     font-family: var(--font-sans);
-    background-color: #F8FAFC;
+    background-color: #EDF0F7;
     color: #0F172A;
+  }
+
+  /* Contorno delgado índigo claro en todos los botones (igual que las tarjetas). */
+  button {
+    border: 1px solid #C7D2FE;
   }
 
   button:not(:disabled),
   [role="button"]:not([aria-disabled="true"]),
   select:not(:disabled) {
     cursor: pointer;
+  }
+}
+
+/* Tarjetas
+   .card-surface: borde delgado índigo claro y sombra leve; al pasar el mouse
+                  el borde pasa a índigo y la sombra crece (sin moverse).
+   .card-lift:    lo mismo y además la tarjeta se eleva ("hover lift"). */
+.card-surface,
+.card-lift {
+  border-color: #C7D2FE;
+  box-shadow:
+    0 1px 3px 0 rgb(30 27 75 / 0.08),
+    0 1px 2px -1px rgb(30 27 75 / 0.06);
+  transition:
+    transform 200ms ease-out,
+    box-shadow 200ms ease-out,
+    border-color 200ms ease-out,
+    background-color 200ms ease-out;
+}
+
+.card-surface:hover,
+.card-lift:hover {
+  border-color: #4F46E5;
+  box-shadow:
+    0 12px 24px -6px rgb(30 27 75 / 0.18),
+    0 4px 8px -4px rgb(30 27 75 / 0.12);
+}
+
+.card-lift:hover {
+  transform: translateY(-4px);
+}
+
+/* Botones: se elevan levemente al pasar el mouse y bajan al hacer clic. */
+button {
+  transition:
+    transform 150ms ease-out,
+    box-shadow 150ms ease-out,
+    color 150ms ease-out,
+    background-color 150ms ease-out,
+    border-color 150ms ease-out,
+    opacity 150ms ease-out;
+}
+
+button:not(:disabled):hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 12px -4px rgb(30 27 75 / 0.3);
+}
+
+button:not(:disabled):active {
+  transform: translateY(0);
+  box-shadow: 0 1px 2px 0 rgb(30 27 75 / 0.2);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card-lift:hover,
+  button:not(:disabled):hover,
+  button:not(:disabled):active {
+    transform: none;
   }
 }
 

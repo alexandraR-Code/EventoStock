@@ -117,7 +117,7 @@ export const SalidasView: React.FC<SalidasViewProps> = ({
 
   return (
     <div className="space-y-4">
-      <div className="bg-white border border-[#E2E8F0] rounded-lg p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div className="card-lift bg-white border border-[#E2E8F0] rounded-lg p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div className="inline-flex items-center gap-1 p-1 bg-[#F1F5F9] rounded-[6px] self-start">
           <button
             type="button"

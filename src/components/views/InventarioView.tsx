@@ -211,7 +211,7 @@ export const InventarioView: React.FC<InventarioViewProps> = ({
   return (
     <div className="space-y-4">
       {/* Barra de filtros y creación */}
-      <div className="bg-white border border-[#E2E8F0] rounded-lg p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div className="card-lift bg-white border border-[#E2E8F0] rounded-lg p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 flex-1">
           <div className="relative flex-1 max-w-xs">
             <Search className="w-4 h-4 text-[#64748B] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
@@ -377,7 +377,7 @@ export const InventarioView: React.FC<InventarioViewProps> = ({
             <button
               type="button"
               onClick={() => setFormOpen(false)}
-              className="px-3.5 py-2 rounded-[6px] border border-[#E2E8F0] text-xs font-medium text-[#0F172A] hover:bg-[#F8FAFC]"
+              className="px-3.5 py-2 rounded-[6px] border border-[#C7D2FE] text-xs font-medium text-[#0F172A] hover:bg-[#F8FAFC]"
             >
               Cancelar
             </button>
@@ -419,7 +419,7 @@ export const InventarioView: React.FC<InventarioViewProps> = ({
               <button
                 type="button"
                 onClick={() => setDeletingItem(null)}
-                className="px-3.5 py-2 rounded-[6px] border border-[#E2E8F0] text-xs font-medium text-[#0F172A] hover:bg-[#F8FAFC]"
+                className="px-3.5 py-2 rounded-[6px] border border-[#C7D2FE] text-xs font-medium text-[#0F172A] hover:bg-[#F8FAFC]"
               >
                 Cancelar
               </button>
