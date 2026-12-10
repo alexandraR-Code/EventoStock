@@ -3,9 +3,15 @@ import React from 'react';
 interface LogoProps {
   variant?: 'light' | 'dark';
   size?: 'sm' | 'md' | 'lg';
+  /** Clases extra para el texto "EventoStock" (p. ej. ocultarlo en el menú minimizado). */
+  textClassName?: string;
 }
 
-export const Logo: React.FC<LogoProps> = ({ variant = 'light', size = 'md' }) => {
+export const Logo: React.FC<LogoProps> = ({
+  variant = 'light',
+  size = 'md',
+  textClassName = '',
+}) => {
   const textColor = variant === 'light' ? 'text-white' : 'text-[#1E1B4B]';
   const iconSizes = {
     sm: 'w-7 h-7',
@@ -76,7 +82,7 @@ export const Logo: React.FC<LogoProps> = ({ variant = 'light', size = 'md' }) =>
           fill={variant === 'light' ? '#A5B4FC' : '#4F46E5'}
         />
       </svg>
-      <span className={`${textSizes[size]} tracking-tight ${textColor}`}>
+      <span className={`${textSizes[size]} tracking-tight ${textColor} ${textClassName}`}>
         <span className="font-normal">Evento</span>
         <span className="font-bold">Stock</span>
       </span>

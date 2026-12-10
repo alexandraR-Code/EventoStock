@@ -58,13 +58,22 @@ export const Sidebar: React.FC<SidebarProps> = ({
 
   return (
     <>
-      {/* Desktop sidebar */}
-      <aside className="hidden lg:flex lg:flex-col lg:w-60 lg:shrink-0 bg-[#1E1B4B] text-white min-h-screen border-r border-indigo-950 no-print">
+      {/* Desktop sidebar
+          Por defecto se ve minimizado (solo iconos). Al pasar el mouse, o al
+          navegar con Tab, se expande sobre el contenido y muestra los nombres;
+          al retirarlo se contrae. El espaciador reserva solo el ancho minimizado
+          para que el contenido no salte al expandirse. */}
+      <div className="hidden lg:block lg:w-16 lg:shrink-0 no-print" aria-hidden="true" />
+      <aside className="group/sidebar hidden lg:flex lg:flex-col fixed inset-y-0 left-0 z-40 w-16 hover:w-60 has-[:focus-visible]:w-60 overflow-hidden bg-[#1E1B4B] text-white border-r border-indigo-950 transition-[width,box-shadow] duration-300 ease-in-out delay-0 hover:delay-150 hover:shadow-[4px_0_16px_-6px_rgb(15_23_42/0.35)] has-[:focus-visible]:shadow-[4px_0_16px_-6px_rgb(15_23_42/0.35)] no-print">
         <div className="px-4 py-4 border-b border-white/10">
-          <Logo variant="light" size="md" />
+          <Logo
+            variant="light"
+            size="md"
+            textClassName="opacity-0 group-hover/sidebar:opacity-100 group-has-[:focus-visible]/sidebar:opacity-100 transition-opacity duration-200 delay-0 group-hover/sidebar:delay-300"
+          />
         </div>
 
-        <nav className="flex-1 px-2.5 py-3 space-y-1" aria-label="Menú principal">
+        <nav className="flex-1 px-2.5 py-3 space-y-1 overflow-y-auto overflow-x-hidden" aria-label="Menú principal">
           {visibleItems.map((item) => {
             const isActive = activeSection === item.id;
             return (
@@ -72,20 +81,24 @@ export const Sidebar: React.FC<SidebarProps> = ({
                 key={item.id}
                 type="button"
                 onClick={() => handleSelect(item.id)}
-                className={`w-full flex items-center gap-2.5 px-3 py-2 rounded-[6px] border-0 text-sm font-medium transition-colors whitespace-nowrap ${
+                title={item.label}
+                aria-current={isActive ? 'page' : undefined}
+                className={`no-lift w-full flex items-center gap-3 px-[14px] py-2 rounded-[6px] border-0 text-sm font-medium transition-colors whitespace-nowrap ${
                   isActive
                     ? 'bg-[#F59E0B] text-[#0F172A] font-semibold'
                     : 'text-indigo-100 hover:bg-white/10 hover:text-white'
                 }`}
               >
                 {item.icon}
-                <span>{item.label}</span>
+                <span className="opacity-0 group-hover/sidebar:opacity-100 group-has-[:focus-visible]/sidebar:opacity-100 transition-opacity duration-200 delay-0 group-hover/sidebar:delay-300">
+                  {item.label}
+                </span>
               </button>
             );
           })}
         </nav>
 
-        <div className="px-4 py-3 border-t border-white/10 text-[11px] text-indigo-300">
+        <div className="px-4 py-3 border-t border-white/10 text-[11px] text-indigo-300 whitespace-nowrap opacity-0 group-hover/sidebar:opacity-100 group-has-[:focus-visible]/sidebar:opacity-100 transition-opacity duration-200 delay-0 group-hover/sidebar:delay-300">
           Panel interno · Datos de demostración
         </div>
       </aside>

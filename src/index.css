@@ -53,7 +53,8 @@
   transform: translateY(-4px);
 }
 
-/* Botones: se elevan levemente al pasar el mouse y bajan al hacer clic. */
+/* Botones: se elevan levemente al pasar el mouse y bajan al hacer clic.
+   La clase .no-lift desactiva el efecto (p. ej. en el menú lateral). */
 button {
   transition:
     transform 150ms ease-out,
@@ -64,20 +65,20 @@ button {
     opacity 150ms ease-out;
 }
 
-button:not(:disabled):hover {
+button:not(:disabled):not(.no-lift):hover {
   transform: translateY(-2px);
   box-shadow: 0 6px 12px -4px rgb(30 27 75 / 0.3);
 }
 
-button:not(:disabled):active {
+button:not(:disabled):not(.no-lift):active {
   transform: translateY(0);
   box-shadow: 0 1px 2px 0 rgb(30 27 75 / 0.2);
 }
 
 @media (prefers-reduced-motion: reduce) {
   .card-lift:hover,
-  button:not(:disabled):hover,
-  button:not(:disabled):active {
+  button:not(:disabled):not(.no-lift):hover,
+  button:not(:disabled):not(.no-lift):active {
     transform: none;
   }
 }
