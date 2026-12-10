@@ -180,7 +180,7 @@ export const RegistrarPagoModal: React.FC<RegistrarPagoModalProps> = ({
           <button
             type="submit"
             disabled={isPaidOff || isInvalidAmount}
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-[6px] bg-[#4F46E5] hover:bg-[#4338CA] disabled:bg-slate-300 disabled:cursor-not-allowed text-white text-xs font-semibold transition-colors"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-[6px] bg-[#1E1B4B] hover:bg-[#312E81] disabled:bg-slate-300 disabled:cursor-not-allowed text-white text-xs font-semibold transition-colors"
           >
             <CreditCard className="w-3.5 h-3.5" />
             <span>Registrar pago</span>

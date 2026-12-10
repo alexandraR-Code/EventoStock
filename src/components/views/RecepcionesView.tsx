@@ -270,7 +270,7 @@ export const RecepcionesView: React.FC<RecepcionesViewProps> = ({
                 <button
                   type="button"
                   onClick={() => onOpenRecepcion(p)}
-                  className="px-3 py-1.5 rounded-[6px] bg-[#4F46E5] hover:bg-[#4338CA] text-white text-xs font-semibold shrink-0"
+                  className="px-3 py-1.5 rounded-[6px] bg-[#1E1B4B] hover:bg-[#312E81] text-white text-xs font-semibold shrink-0"
                 >
                   Recibir
                 </button>
@@ -374,7 +374,7 @@ export const RecepcionesView: React.FC<RecepcionesViewProps> = ({
                 <button
                   type="button"
                   onClick={() => window.print()}
-                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-[6px] bg-[#4F46E5] text-white text-xs font-semibold hover:bg-[#4338CA]"
+                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-[6px] bg-[#1E1B4B] text-white text-xs font-semibold hover:bg-[#312E81]"
                 >
                   <Printer className="w-3.5 h-3.5" />
                   <span>Imprimir</span>

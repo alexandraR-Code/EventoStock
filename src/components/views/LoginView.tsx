@@ -106,7 +106,7 @@ export const LoginView: React.FC<LoginViewProps> = ({ users, onLogin }) => {
 
           <button
             type="submit"
-            className="w-full py-2.5 px-4 rounded-[6px] bg-[#4F46E5] hover:bg-[#4338CA] text-white text-sm font-semibold transition-colors"
+            className="w-full py-2.5 px-4 rounded-[6px] bg-[#1E1B4B] hover:bg-[#312E81] text-white text-sm font-semibold transition-colors"
           >
             Ingresar al panel
           </button>

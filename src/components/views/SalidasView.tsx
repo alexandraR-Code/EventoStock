@@ -96,7 +96,7 @@ export const SalidasView: React.FC<SalidasViewProps> = ({
           <button
             type="button"
             onClick={() => onOpenSalida(row)}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[6px] bg-[#4F46E5] hover:bg-[#4338CA] text-white text-xs font-semibold transition-colors whitespace-nowrap"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[6px] bg-[#1E1B4B] hover:bg-[#312E81] text-white text-xs font-semibold transition-colors whitespace-nowrap"
           >
             <Truck className="w-3.5 h-3.5" />
             <span>Registrar salida</span>

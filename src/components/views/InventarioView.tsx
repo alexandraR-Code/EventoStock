@@ -244,7 +244,7 @@ export const InventarioView: React.FC<InventarioViewProps> = ({
         <button
           type="button"
           onClick={openCreateModal}
-          className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-[6px] bg-[#4F46E5] hover:bg-[#4338CA] text-white text-xs font-semibold transition-colors whitespace-nowrap"
+          className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-[6px] bg-[#1E1B4B] hover:bg-[#312E81] text-white text-xs font-semibold transition-colors whitespace-nowrap"
         >
           <Plus className="w-4 h-4" />
           <span>Nuevo artículo</span>
@@ -328,7 +328,7 @@ export const InventarioView: React.FC<InventarioViewProps> = ({
                   setDetailItemId(null);
                   openEditModal(item);
                 }}
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-[6px] bg-[#4F46E5] hover:bg-[#4338CA] text-white text-xs font-semibold"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-[6px] bg-[#1E1B4B] hover:bg-[#312E81] text-white text-xs font-semibold"
               >
                 <Pencil className="w-3.5 h-3.5" />
                 <span>Editar</span>
@@ -466,7 +466,7 @@ export const InventarioView: React.FC<InventarioViewProps> = ({
             <button
               type="submit"
               disabled={!canSave}
-              className="px-4 py-2 rounded-[6px] bg-[#4F46E5] hover:bg-[#4338CA] disabled:bg-slate-300 disabled:cursor-not-allowed text-white text-xs font-semibold transition-colors"
+              className="px-4 py-2 rounded-[6px] bg-[#1E1B4B] hover:bg-[#312E81] disabled:bg-slate-300 disabled:cursor-not-allowed text-white text-xs font-semibold transition-colors"
             >
               {editingItem ? 'Guardar cambios' : 'Crear artículo'}
             </button>

@@ -127,7 +127,7 @@ export const RegistrarSalidaModal: React.FC<RegistrarSalidaModalProps> = ({
           </button>
           <button
             type="submit"
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-[6px] bg-[#4F46E5] hover:bg-[#4338CA] text-white text-xs font-semibold transition-colors"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-[6px] bg-[#1E1B4B] hover:bg-[#312E81] text-white text-xs font-semibold transition-colors"
           >
             <Truck className="w-3.5 h-3.5" />
             <span>Confirmar salida</span>

@@ -512,7 +512,7 @@ export const ProformaFormModal: React.FC<ProformaFormModalProps> = ({
             <button
               type="submit"
               disabled={!canSubmit}
-              className="px-4 py-2 rounded-[6px] bg-[#4F46E5] hover:bg-[#4338CA] disabled:bg-slate-300 disabled:cursor-not-allowed text-white text-xs font-semibold transition-colors"
+              className="px-4 py-2 rounded-[6px] bg-[#1E1B4B] hover:bg-[#312E81] disabled:bg-slate-300 disabled:cursor-not-allowed text-white text-xs font-semibold transition-colors"
             >
               {editingProforma ? 'Guardar cambios' : 'Crear proforma'}
             </button>
