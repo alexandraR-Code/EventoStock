@@ -103,7 +103,7 @@ export const RegistrarRecepcionModal: React.FC<RegistrarRecepcionModalProps> = (
             </thead>
             <tbody className="divide-y divide-[#E2E8F0]">
               {items.map((row, idx) => (
-                <tr key={row.itemId} className="hover:bg-[#F8FAFC]">
+                <tr key={row.itemId} className="transition-colors hover:bg-[#C7D2FE]">
                   <td className="px-3 py-2">
                     <span className="font-medium text-[#0F172A] block">{row.nombre}</span>
                     <span className="text-[11px] font-mono text-[#64748B]">{row.codigo}</span>

@@ -394,7 +394,7 @@ export const RecepcionesView: React.FC<RecepcionesViewProps> = ({
                 </thead>
                 <tbody className="divide-y divide-[#E2E8F0]">
                   {detailReception.items.map((it) => (
-                    <tr key={it.itemId}>
+                    <tr key={it.itemId} className="transition-colors hover:bg-[#C7D2FE]">
                       <td className="px-3 py-2 font-mono text-[11px] text-[#64748B]">
                         {it.codigo}
                       </td>

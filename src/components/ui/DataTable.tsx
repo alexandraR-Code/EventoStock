@@ -122,12 +122,14 @@ export function DataTable<T>({
             {pageData.map((row) => (
               <tr
                 key={keyExtractor(row)}
-                className="hover:bg-[#F8FAFC] transition-colors"
+                className="group transition-colors hover:bg-[#C7D2FE]"
               >
-                {columns.map((col) => (
+                {columns.map((col, colIdx) => (
                   <td
                     key={col.key}
-                    className={`px-3.5 py-2.5 text-[13px] text-[#0F172A] align-middle ${
+                    className={`px-3.5 py-2.5 text-[13px] text-[#0F172A] align-middle transition-shadow ${
+                      colIdx === 0 ? 'group-hover:shadow-[inset_4px_0_0_#4F46E5]' : ''
+                    } ${
                       col.align === 'right'
                         ? 'text-right tabular-nums'
                         : col.align === 'center'
@@ -160,7 +162,7 @@ export function DataTable<T>({
                 setPageSize(Number(e.target.value));
                 setPage(1);
               }}
-              className="h-7 rounded-md border border-[#E2E8F0] bg-white px-1.5 text-xs text-[#0F172A] focus:outline-none focus:ring-2 focus:ring-[#6366F1]/40"
+              className="h-7 rounded-md border border-[#E2E8F0] bg-white px-1.5 text-xs text-[#0F172A] focus:outline-none focus:ring-2 focus:ring-[#4F46E5]/40"
             >
               {sizeOptions.map((opt) => (
                 <option key={opt} value={opt}>

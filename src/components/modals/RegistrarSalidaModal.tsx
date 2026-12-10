@@ -64,7 +64,7 @@ export const RegistrarSalidaModal: React.FC<RegistrarSalidaModalProps> = ({
               {proforma.items.map((item) => {
                 const delivered = quantities[item.itemId] ?? item.cantidadSolicitada;
                 return (
-                  <tr key={item.itemId} className="hover:bg-[#F8FAFC]">
+                  <tr key={item.itemId} className="transition-colors hover:bg-[#C7D2FE]">
                     <td className="px-3 py-2 font-mono text-[11px] text-[#64748B]">
                       {item.codigo}
                     </td>

@@ -143,7 +143,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
             </thead>
             <tbody className="divide-y divide-[#E2E8F0]">
               {activeProformasList.map((p) => (
-                <tr key={p.id} className="hover:bg-[#F8FAFC]">
+                <tr key={p.id} className="transition-colors hover:bg-[#C7D2FE]">
                   <td className="px-4 py-2.5 font-semibold text-[#4F46E5] tabular-nums">
                     <button
                       type="button"
